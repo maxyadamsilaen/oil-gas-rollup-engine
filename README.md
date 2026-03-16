@@ -1,144 +1,204 @@
-# Production Rollup Engine
+![Python](https://img.shields.io/badge/python-3.x-blue)
+![Django](https://img.shields.io/badge/django-backend-green)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Django](https://img.shields.io/badge/django-5.x-green.svg)
-![DRF](https://img.shields.io/badge/django_rest_framework-api-red.svg)
-![PostgreSQL](https://img.shields.io/badge/database-postgresql-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A **deterministic production rollup engine** designed to simulate and aggregate oil & gas production across a hierarchical network of wells, manifolds, gathering systems, and processing plants.
+# Oil & Gas Production Forecasting & Analytics Platform
 
-The system processes raw production data, propagates flows across the network, and produces consistent rollup results including production totals, allocation, and cumulative metrics.
+Backend systems for production forecasting, analytics, and operational data platforms used by reservoir engineers and planning teams to support oil and gas production decision-making.
 
-This project demonstrates how complex industrial production systems can be implemented as a clean backend architecture using **Django REST Framework**.
+This platform processes large volumes of well production data across multiple assets and enables engineering teams to simulate production scenarios, evaluate asset performance, and generate corporate-level production forecasts.
 
 ---
 
-# Key Features
+## Overview
 
-- Production **network graph modelling**
-- Deterministic **rollup engine**
-- **Source vs Result** calculation model
-- **Hierarchical aggregation** of production data
-- **Cumulative production tracking**
-- **Demand vs supply balancing**
-- Clean **service-layer architecture**
-- RESTful APIs for **data ingestion and execution**
-- Designed for **auditability and reproducibility**
+Oil and gas production planning requires complex analysis of historical production data, future forecast scenarios, and hierarchical reporting across assets.
+
+This backend platform powers production analytics systems that allow engineering teams to:
+
+- simulate long-term production forecasts
+- compare multiple development scenarios
+- aggregate production data from wells to corporate level
+- analyze asset performance across fields
+- support data-driven operational planning
+
+The system processes large operational datasets and exposes APIs used by analytics dashboards and engineering tools.
 
 ---
 
-# Production Network Model
+## Key Capabilities
 
-The engine represents the production system as a **directed graph**.
+### Production Forecasting
 
-Example topology:
+Supports multi-year production forecasting used for long-term asset planning.
 
+Engineering teams can simulate multiple production outlooks and evaluate different operational strategies.
 
+---
+
+### Hierarchical Production Rollup
+
+Implements a rollup engine that aggregates production volumes across operational structures:
 Well
 ↓
-Manifold
+Gathering System
 ↓
-Gathering Station
+Field
 ↓
-Processing Plant
-↓
-Buyer / Market
+Corporate Reporting
 
 
-Each node may represent:
-
-- Well
-- Manifold
-- Gathering Station
-- Processing Plant
-- Buyer / Market
-
-Production flows through the network and is aggregated at each level.
+This enables enterprise-level reporting and production planning across multiple assets.
 
 ---
 
-# System Architecture
+### Scenario Simulation
 
+Supports multiple forecasting scenarios such as:
 
-Clients (Web / BI / Admin)
-│
-▼
-Django REST API
-│
-▼
-Rollup Execution Layer
-│
-┌──────────┴───────────┐
-│ │
-▼ ▼
-Graph Builder Calculation Engine
-(Network Model) (Business Rules)
-│
-▼
-PostgreSQL Database
+- base production outlook
+- alternative development plans
+- program-level production strategies
 
-
-Core layers:
-
-- **API Layer** – exposes endpoints
-- **Graph Builder** – builds runtime production network
-- **Calculation Engine** – deterministic rollup logic
-- **Persistence Layer** – input/output storage
+Engineers can compare multiple forecast scenarios to evaluate future production impact.
 
 ---
 
-# Rollup Execution Flow
+### Operational Data APIs
 
+Provides REST APIs used by analytics dashboards and internal engineering tools.
 
-INPUT DATA
-│
-▼
-RESET NODES
-│
-▼
-BUILD NETWORK
-│
-▼
-CALCULATE PRODUCTION
-│
-▼
-ALLOCATE & ROLLUP
-│
-▼
-COMPUTE CUMULATIVE
-│
-▼
-RESULT OUTPUT
+The APIs support retrieval of:
 
+- production datasets
+- forecast scenarios
+- aggregated production metrics
+- program-level analytics
 
 ---
 
-# Database ERD
+## System Architecture
 
 
-Network
-│
-├── Node
-│ │
-│ └── Edge
-│
-└── RollupCase
-│
-├── ProductionInput
-│
-└── RollupResult
+Well Production Data
+↓
+Data Ingestion APIs
+↓
+Production Data Storage
+(SQL Server / PostgreSQL)
+↓
+Forecast Processing Engine
+↓
+Production Rollup Engine
+(Well → Gathering → Field → Corporate)
+↓
+Scenario Simulation Engine
+↓
+Analytics APIs
+↓
+Engineering Dashboards
 
 
-Main entities:
+The architecture supports large-scale production datasets and high-performance forecasting queries.
 
-| Table | Purpose |
-|------|--------|
-Network | Production network definition |
-Node | Production entity |
-Edge | Flow relationship between nodes |
-RollupCase | Simulation / calculation run |
-ProductionInput | Raw production inputs |
-RollupResult | Calculated rollup outputs |
+---
+
+## Key Components
+
+### Forecast Processing Engine
+
+Processes raw production inputs and generates structured forecasting datasets used by engineering simulations.
+
+Handles multi-year production outlook calculations across multiple assets.
+
+---
+
+### Production Rollup Engine
+
+Aggregates production volumes across hierarchical operational structures.
+
+Supports cumulative production calculations for:
+
+- Oil
+- Gas
+- Condensate
+
+---
+
+### Data Pipelines
+
+Transforms raw production inputs into structured datasets used by analytics and forecasting engines.
+
+Handles asset-level aggregation and time-series production data processing.
+
+---
+
+### Analytics APIs
+
+Expose production datasets and forecasting results through REST APIs consumed by analytics dashboards.
+
+Supports filtering, scenario comparisons, and program-level data retrieval.
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Python
+- Django
+- Flask
+
+### Databases
+
+- SQL Server
+
+### Infrastructure
+
+- Docker
+- Redis
+
+### Architecture
+
+- REST APIs
+- Data Pipelines
+- Forecast Processing Engines
+
+---
+
+## Performance & Data Scale
+
+The platform is designed to handle large operational datasets including:
+
+- multi-asset production datasets
+- historical well production time series
+- multi-year forecasting scenarios
+- corporate-level production aggregation
+
+Database query optimization and data model design were implemented to support high-performance analytics workloads.
+
+---
+
+## Impact
+
+This platform enabled reservoir engineering and production planning teams to:
+
+- simulate long-term production scenarios
+- evaluate asset performance across multiple fields
+- improve data-driven decision making
+- support corporate production planning initiatives
+
+It also improved performance of forecasting calculations and large dataset queries used by internal analytics tools.
+
+---
+
+## Use Cases
+
+- Production forecasting simulation
+- Asset development planning
+- Corporate production reporting
+- Engineering analytics dashboards
+- Operational production monitoring
 
 ---
