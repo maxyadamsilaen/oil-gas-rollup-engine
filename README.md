@@ -80,8 +80,9 @@ The APIs support retrieval of:
 
 ## System Architecture
 
-
-
+<p align="center">
+  <img src="workflow%20diagram.png" width="500">
+</p>
 
 Well Production Data
 ↓
