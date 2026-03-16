@@ -27,8 +27,6 @@ The system processes large operational datasets and exposes APIs used by analyti
 
 ---
 
-
-
 ## Key Capabilities
 
 ### Production Forecasting
@@ -81,6 +79,8 @@ The APIs support retrieval of:
 ---
 
 ## System Architecture
+
+
 
 
 Well Production Data
